@@ -216,7 +216,7 @@ const faqs: { q: string; a: ReactNode }[] = [
   },
   {
     q: "Which languages does Siwen speak?",
-    a: <>English, German, Spanish, French and Portuguese.</>,
+    a: <>English, German, Spanish, French and Portuguese (Portugal).</>,
   },
 ];
 
@@ -334,7 +334,7 @@ export default function Home() {
             lead="Pick from 16 cardio types. Outdoor runs, walks, rides and hikes get GPS, voice cues, Lock Screen controls and a Live Activity."
             points={[
               { text: "Plans for your first 5 km, a first 10 km or a faster 5K" },
-              { text: "Calories estimated step by step, or taken from your Apple Watch" },
+              { text: "Active calories estimated step by step, or taken from your Apple Watch" },
               { text: "Guided warm-ups and mobility" },
             ]}
             image={cardio}
