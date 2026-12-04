@@ -436,15 +436,13 @@ html[data-theme="dark"]:has(.lp) {
   --tone-ink: var(--habit-ink);
 }
 
-.lp-feature,
 .lp-watch {
   display: grid;
   gap: 32px;
   align-items: center;
   padding: 40px 0;
 }
-.lp-feature + .lp-feature,
-.lp-feature + .lp-watch {
+.lp-story + .lp-watch {
   border-top: 1px solid var(--line);
 }
 .lp-feature-text {
@@ -500,43 +498,150 @@ html[data-theme="dark"]:has(.lp) {
   color: var(--page);
 }
 
-.lp-feature-art {
+/* Strength to Habits: one sticky phone, with the text scrolling past it.
+   On phones the phone sticks under the header and the text scrolls up beneath it;
+   from 900px it sticks on the right, centred, beside the text. GSAP (landing-motion.tsx) swaps the screens. */
+
+.lp-story {
+  --lp-header-h: 60px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lp-story-steps {
+  grid-row: 2;
+}
+.lp-story-step {
+  min-height: 62svh;
+  padding: 40px 0;
+}
+.lp-story-step + .lp-story-step {
+  border-top: 1px solid var(--line);
+}
+.lp-story.is-live .lp-story-step .lp-feature-text {
+  opacity: 0.28;
+  transition: opacity 0.45s ease;
+}
+.lp-story.is-live .lp-story-step.is-active .lp-feature-text {
+  opacity: 1;
+}
+
+.lp-story-stage {
+  grid-row: 1;
+  position: sticky;
+  top: var(--lp-header-h);
+  z-index: 2;
+  align-self: start;
+  padding: 16px 0 28px;
+  /* Text scrolling up fades out under the phone. */
+  background: linear-gradient(to bottom, var(--page) 82%, transparent);
+}
+.lp-story-sticky {
   position: relative;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
   isolation: isolate;
 }
-.lp-feature-art .lp-phone {
-  width: min(260px, 72vw);
+.lp-story-phone {
+  width: min(40vw, calc((100svh - var(--lp-header-h)) * 0.22));
 }
-.lp-glow {
+.lp-story-screens {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(14px, 10.5%, 40px) / clamp(14px, 5.1%, 40px);
+  transform: translateZ(0);
+}
+.lp-story-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 40%;
+}
+.lp-phone .lp-story-screen {
+  border-radius: 0;
+}
+.lp-story-screen + .lp-story-screen {
   position: absolute;
-  inset: 8% -10%;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.lp-story-glow {
+  position: absolute;
+  inset: -4% 10%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--tone) calc(var(--glow-strength) * 70%), transparent),
+    color-mix(in srgb, var(--tone) calc(var(--glow-strength) * 75%), transparent),
     transparent
   );
   filter: blur(24px);
 }
+.lp-story-glow + .lp-story-glow {
+  opacity: 0;
+}
+.lp-story-dots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-story-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  transition:
+    width 0.35s ease,
+    background-color 0.35s ease;
+}
+.lp-story-dot.is-active {
+  width: 22px;
+  background: var(--tone);
+}
 
 @media (min-width: 900px) {
-  .lp-feature {
+  .lp-story {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 64px;
-    padding: 64px 0;
   }
-  .lp-feature-text {
-    justify-self: end;
+  .lp-story-steps {
+    grid-column: 1;
+    grid-row: 1;
   }
-  .lp-flip .lp-feature-text {
-    order: 2;
-    justify-self: start;
+  .lp-story-step {
+    min-height: 82svh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 48px 0;
   }
-  .lp-feature-art .lp-phone {
-    width: 300px;
+  .lp-story-step + .lp-story-step {
+    border-top: 0;
+  }
+  .lp-story-stage {
+    grid-column: 2;
+    grid-row: 1;
+    height: calc(100svh - var(--lp-header-h));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+  }
+  .lp-story-sticky {
+    gap: 22px;
+  }
+  .lp-story-phone {
+    width: min(300px, calc((100svh - var(--lp-header-h) - 120px) * 0.49));
+  }
+  .lp-story-glow {
+    inset: 0 -14%;
   }
 }
 
@@ -870,25 +975,3 @@ html[data-theme="dark"]:has(.lp) {
   font-size: 13px;
 }
 
-/* A gentle rise as sections come into view, where the browser supports scroll-driven animation. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .lp-feature-art .lp-phone,
-    .lp-watch-face,
-    .lp-privacy li {
-      animation: lp-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-  }
-}
-@keyframes lp-rise {
-  from {
-    opacity: 0;
-    translate: 0 32px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}

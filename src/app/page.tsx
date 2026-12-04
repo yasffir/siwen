@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import "./landing.css";
 import { ThemeScript } from "@/components/theme-script";
 import { ThemeSwitch } from "@/components/theme-switch";
+import { LandingMotion } from "@/components/landing-motion";
 
 import icon from "./_shots/icon.png";
 import workout from "./_shots/workout.jpg";
@@ -93,17 +94,7 @@ function Phone({
 
 type Point = { text: ReactNode; pro?: boolean };
 
-function Feature({
-  id,
-  tone,
-  kicker,
-  title,
-  lead,
-  points,
-  image,
-  alt,
-  flip = false,
-}: {
+type Story = {
   id: string;
   tone: string;
   kicker: string;
@@ -112,32 +103,85 @@ function Feature({
   points: Point[];
   image: StaticImageData;
   alt: string;
-  flip?: boolean;
-}) {
-  return (
-    <section id={id} className={`lp-feature lp-tone-${tone} ${flip ? "lp-flip" : ""}`} aria-labelledby={`${id}-title`}>
-      <div className="lp-feature-text">
-        <p className="lp-kicker">{kicker}</p>
-        <h3 id={`${id}-title`} className="lp-feature-title">
-          {title}
-        </h3>
-        <p className="lp-feature-lead">{lead}</p>
-        <ul className="lp-points">
-          {points.map((point, index) => (
-            <li key={index}>
-              <span>{point.text}</span>
-              {point.pro ? <span className="lp-pro-tag">Pro</span> : null}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="lp-feature-art">
-        <div className="lp-glow" aria-hidden="true" />
-        <Phone src={image} alt={alt} sizes="(min-width: 900px) 300px, 260px" />
-      </div>
-    </section>
-  );
-}
+};
+
+const stories: Story[] = [
+  {
+    id: "strength",
+    tone: "strength",
+    kicker: "Strength",
+    title: "Workouts that keep up with you",
+    lead: "A weekly plan built around your goal, your equipment and any injuries. The weight goes up when you're ready, with lighter weeks when you need them.",
+    points: [
+      { text: "718 exercises with how-tos, or add your own" },
+      { text: "8-week programs: Strength basics and First pull-up" },
+      { text: "Log sets, rest and heart rate on your Apple Watch" },
+      {
+        text: "An AI coach reviews each session against your history and tunes exercises, sets, reps and weights",
+        pro: true,
+      },
+    ],
+    image: workout,
+    alt: "A Full Body workout in Siwen with the exercises, sets, reps and weights for each superset.",
+  },
+  {
+    id: "cardio",
+    tone: "cardio",
+    kicker: "Runs and cardio",
+    title: "Runs with a plan and a voice",
+    lead: "Pick from 16 cardio types. Outdoor runs, walks, rides and hikes get GPS, voice cues, Lock Screen controls and a Live Activity.",
+    points: [
+      { text: "Plans for your first 5 km, a first 10 km or a faster 5K" },
+      { text: "Active calories estimated step by step, or taken from your Apple Watch" },
+      { text: "Guided warm-ups and mobility" },
+    ],
+    image: cardio,
+    alt: "Siwen's Cardio screen: today's pick of run intervals, running plans, and outdoor run and walk workouts.",
+  },
+  {
+    id: "food",
+    tone: "food",
+    kicker: "Food and fasting",
+    title: "Snap a plate. See what's in it.",
+    lead: "Search foods or scan a barcode, and see your calories, macros and a daily nutrition score. With Siwen Pro, snap a photo of your plate or describe a meal, and get each food with its amount, calories and nutrients.",
+    points: [
+      { text: "Recipes, macros, micronutrients and a nutrition score" },
+      { text: "Fasting plans with a ring and an eating window" },
+      { text: "AI meal scans from a photo or a few words", pro: true },
+    ],
+    image: food,
+    alt: "Siwen's Calories screen: carbs, fat, protein, fiber, sugar and sodium against daily goals, and calories eaten today.",
+  },
+  {
+    id: "sleep",
+    tone: "sleep",
+    kicker: "Sleep and recovery",
+    title: "Wake up to how you slept",
+    lead: "Siwen reads your sleep, HRV and resting heart rate from Apple Health and shows a readiness score from 0 to 100, compared with your own last 30 days.",
+    points: [
+      { text: "No watch at night? Log your sleep by hand" },
+      { text: "A wake-up alarm" },
+      { text: "An AI reading of your sleep, heart and training", pro: true },
+      { text: "A short briefing on your day, morning and evening", pro: true },
+    ],
+    image: sleep,
+    alt: "Siwen's Sleep screen: 8 hours 46 minutes in bed, 6 hours 29 minutes asleep, and a readiness score of 55.",
+  },
+  {
+    id: "habits",
+    tone: "habit",
+    kicker: "Habits",
+    title: "Habits that tick themselves off",
+    lead: "Reminders, timers and habits to avoid, plus habits that complete themselves from Apple Health, like steps or exercise minutes.",
+    points: [
+      { text: "Tick off habits from the Home Screen or with Siri" },
+      { text: "Water, weight and body measurements" },
+      { text: "Progress photos that stay on your iPhone" },
+    ],
+    image: habits,
+    alt: "Siwen's Habits screen with streaks and a tick for each day of the week.",
+  },
+];
 
 const faqs: { q: string; a: ReactNode }[] = [
   {
@@ -310,87 +354,64 @@ export default function Home() {
             </p>
           </div>
 
-          <Feature
-            id="strength"
-            tone="strength"
-            kicker="Strength"
-            title="Workouts that keep up with you"
-            lead="A weekly plan built around your goal, your equipment and any injuries. The weight goes up when you're ready, with lighter weeks when you need them."
-            points={[
-              { text: "718 exercises with how-tos, or add your own" },
-              { text: "8-week programs: Strength basics and First pull-up" },
-              { text: "Log sets, rest and heart rate on your Apple Watch" },
-              {
-                text: "An AI coach reviews each session against your history and tunes exercises, sets, reps and weights",
-                pro: true,
-              },
-            ]}
-            image={workout}
-            alt="A Full Body workout in Siwen with the exercises, sets, reps and weights for each superset."
-          />
-
-          <Feature
-            id="cardio"
-            tone="cardio"
-            kicker="Runs and cardio"
-            title="Runs with a plan and a voice"
-            lead="Pick from 16 cardio types. Outdoor runs, walks, rides and hikes get GPS, voice cues, Lock Screen controls and a Live Activity."
-            points={[
-              { text: "Plans for your first 5 km, a first 10 km or a faster 5K" },
-              { text: "Active calories estimated step by step, or taken from your Apple Watch" },
-              { text: "Guided warm-ups and mobility" },
-            ]}
-            image={cardio}
-            alt="Siwen's Cardio screen: today's pick of run intervals, running plans, and outdoor run and walk workouts."
-            flip
-          />
-
-          <Feature
-            id="food"
-            tone="food"
-            kicker="Food and fasting"
-            title="Snap a plate. See what's in it."
-            lead="Search foods or scan a barcode, and see your calories, macros and a daily nutrition score. With Siwen Pro, snap a photo of your plate or describe a meal, and get each food with its amount, calories and nutrients."
-            points={[
-              { text: "Recipes, macros, micronutrients and a nutrition score" },
-              { text: "Fasting plans with a ring and an eating window" },
-              { text: "AI meal scans from a photo or a few words", pro: true },
-            ]}
-            image={food}
-            alt="Siwen's Calories screen: carbs, fat, protein, fiber, sugar and sodium against daily goals, and calories eaten today."
-          />
-
-          <Feature
-            id="sleep"
-            tone="sleep"
-            kicker="Sleep and recovery"
-            title="Wake up to how you slept"
-            lead="Siwen reads your sleep, HRV and resting heart rate from Apple Health and shows a readiness score from 0 to 100, compared with your own last 30 days."
-            points={[
-              { text: "No watch at night? Log your sleep by hand" },
-              { text: "A wake-up alarm" },
-              { text: "An AI reading of your sleep, heart and training", pro: true },
-              { text: "A short briefing on your day, morning and evening", pro: true },
-            ]}
-            image={sleep}
-            alt="Siwen's Sleep screen: 8 hours 46 minutes in bed, 6 hours 29 minutes asleep, and a readiness score of 55."
-            flip
-          />
-
-          <Feature
-            id="habits"
-            tone="habit"
-            kicker="Habits"
-            title="Habits that tick themselves off"
-            lead="Reminders, timers and habits to avoid, plus habits that complete themselves from Apple Health, like steps or exercise minutes."
-            points={[
-              { text: "Tick off habits from the Home Screen or with Siri" },
-              { text: "Water, weight and body measurements" },
-              { text: "Progress photos that stay on your iPhone" },
-            ]}
-            image={habits}
-            alt="Siwen's Habits screen with streaks and a tick for each day of the week."
-          />
+          {/* Strength to Habits: the text scrolls past while one phone stays put and changes screen (landing-motion.tsx). */}
+          <div className="lp-story" id="story">
+            <div className="lp-story-steps">
+              {stories.map((story, index) => (
+                <section
+                  key={story.id}
+                  id={story.id}
+                  className={`lp-story-step lp-tone-${story.tone}`}
+                  aria-labelledby={`${story.id}-title`}
+                  data-index={index}
+                >
+                  <div className="lp-feature-text">
+                    <p className="lp-kicker">{story.kicker}</p>
+                    <h3 id={`${story.id}-title`} className="lp-feature-title">
+                      {story.title}
+                    </h3>
+                    <p className="lp-feature-lead">{story.lead}</p>
+                    <ul className="lp-points">
+                      {story.points.map((point, pointIndex) => (
+                        <li key={pointIndex}>
+                          <span>{point.text}</span>
+                          {point.pro ? <span className="lp-pro-tag">Pro</span> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              ))}
+            </div>
+            <div className="lp-story-stage">
+              <div className="lp-story-sticky">
+                {stories.map((story) => (
+                  <div key={story.id} className={`lp-story-glow lp-tone-${story.tone}`} aria-hidden="true" />
+                ))}
+                <div className="lp-phone lp-story-phone">
+                  <div className="lp-story-screens">
+                    {stories.map((story, index) => (
+                      <Image
+                        key={story.id}
+                        className="lp-story-screen"
+                        src={story.image}
+                        alt={story.alt}
+                        sizes="(min-width: 900px) 300px, 40vw"
+                        placeholder="blur"
+                        quality={80}
+                        data-index={index}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <ol className="lp-story-dots" aria-hidden="true">
+                  {stories.map((story) => (
+                    <li key={story.id} className={`lp-story-dot lp-tone-${story.tone}`} />
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
 
           <section id="watch" className="lp-watch lp-tone-cardio" aria-labelledby="watch-title">
             <div className="lp-feature-text">
@@ -558,6 +579,7 @@ export default function Home() {
           registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.
         </p>
       </footer>
+      <LandingMotion />
     </div>
   );
 }
