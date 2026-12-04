@@ -8,13 +8,14 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://siwen.app"),
   title: "Siwen",
-  description: "Habits, training, running, meals, sleep, and fasting. Siwen opens soon.",
+  description: "Your training, food, fasting, sleep and habits, in one calm daily plan.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   );
