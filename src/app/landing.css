@@ -90,22 +90,30 @@
 }
 
 /* The page behind the landing page (overscroll, the strip under the footer) takes the page colour too. */
-html:has(.lp) {
+/* body too: the site's body is white, and Safari colours its status bar from it. */
+html:has(.lp),
+html:has(.lp) body {
   background: #f2f2f7;
+}
+html:has(.lp) {
   color-scheme: light dark;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]):has(.lp) {
+  html:not([data-theme="light"]):has(.lp),
+  html:not([data-theme="light"]):has(.lp) body {
     background: #000;
   }
 }
 html[data-theme="light"]:has(.lp) {
   color-scheme: light;
 }
-html[data-theme="dark"]:has(.lp) {
+html[data-theme="dark"]:has(.lp),
+html[data-theme="dark"]:has(.lp) body {
   background: #000;
+}
+html[data-theme="dark"]:has(.lp) {
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -500,7 +508,7 @@ html[data-theme="dark"]:has(.lp) {
 
 /* Strength to Habits: one sticky phone, with the text scrolling past it.
    On phones the phone sticks under the header and the text scrolls up beneath it;
-   from 900px it sticks on the right, centred, beside the text. GSAP (landing-motion.tsx) swaps the screens. */
+   from 720px it sticks on the right, centred, beside the text. GSAP (landing-motion.tsx) swaps the screens. */
 
 .lp-story {
   --lp-header-h: 60px;
@@ -532,9 +540,11 @@ html[data-theme="dark"]:has(.lp) {
   top: var(--lp-header-h);
   z-index: 2;
   align-self: start;
-  padding: 16px 0 28px;
-  /* Text scrolling up fades out under the phone. */
-  background: linear-gradient(to bottom, var(--page) 82%, transparent);
+  /* Reach the screen edges so nothing scrolling beneath peeks out at the sides. */
+  margin-inline: -16px;
+  padding: 16px 16px 28px;
+  /* Solid behind the phone and dots; text scrolling up fades out only in the strip below them. */
+  background: linear-gradient(to bottom, var(--page) calc(100% - 24px), transparent);
 }
 .lp-story-sticky {
   position: relative;
@@ -549,25 +559,38 @@ html[data-theme="dark"]:has(.lp) {
 }
 .lp-story-screens {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: clamp(14px, 10.5%, 40px) / clamp(14px, 5.1%, 40px);
-  transform: translateZ(0);
+  /* clip-path as well as overflow: Safari doesn't always clip transformed children to rounded corners. */
+  clip-path: inset(0 round clamp(14px, 10.5%, 40px) / clamp(14px, 5.1%, 40px));
 }
 .lp-story-screen {
-  display: block;
-  width: 100%;
-  height: auto;
+  position: relative;
+  backface-visibility: hidden;
   transform-origin: 50% 40%;
-}
-.lp-phone .lp-story-screen {
-  border-radius: 0;
 }
 .lp-story-screen + .lp-story-screen {
   position: absolute;
   inset: 0;
+  opacity: 0;
+}
+.lp-phone .lp-story-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.lp-phone .lp-story-screen + .lp-story-screen img {
   height: 100%;
   object-fit: cover;
+}
+.lp-story-shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
   opacity: 0;
+  pointer-events: none;
 }
 .lp-story-glow {
   position: absolute;
@@ -605,10 +628,10 @@ html[data-theme="dark"]:has(.lp) {
   background: var(--tone);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 720px) {
   .lp-story {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 64px;
+    gap: clamp(32px, 5vw, 64px);
   }
   .lp-story-steps {
     grid-column: 1;
@@ -631,6 +654,7 @@ html[data-theme="dark"]:has(.lp) {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-inline: 0;
     padding: 0;
     background: none;
   }

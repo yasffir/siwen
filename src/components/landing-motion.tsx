@@ -17,7 +17,7 @@ export function LandingMotion() {
     mm.add(
       {
         motion: "(prefers-reduced-motion: no-preference)",
-        wide: "(min-width: 900px)",
+        wide: "(min-width: 720px)", // matches the side-by-side layout in landing.css
       },
       (context) => {
         const { motion, wide } = context.conditions as { motion: boolean; wide: boolean };
@@ -37,6 +37,7 @@ export function LandingMotion() {
 function storyMotion(root: HTMLElement, motion: boolean, wide: boolean) {
   const steps = gsap.utils.toArray<HTMLElement>(".lp-story-step", root);
   const screens = gsap.utils.toArray<HTMLElement>(".lp-story-screen", root);
+  const shades = gsap.utils.toArray<HTMLElement>(".lp-story-shade", root);
   const glows = gsap.utils.toArray<HTMLElement>(".lp-story-glow", root);
   const dots = gsap.utils.toArray<HTMLElement>(".lp-story-dot", root);
 
@@ -84,7 +85,8 @@ function storyMotion(root: HTMLElement, motion: boolean, wide: boolean) {
         defaults: { ease: "none" },
       })
       .to(screens[index], { yPercent: 0 }, 0)
-      .to(screens[index - 1], { scale: 0.9, autoAlpha: 0.35 }, 0)
+      .to(screens[index - 1], { scale: 0.9 }, 0)
+      .to(shades[index - 1], { opacity: 0.65 }, 0)
       .to(glows[index], { autoAlpha: 1 }, 0)
       .to(glows[index - 1], { autoAlpha: 0 }, 0);
   });

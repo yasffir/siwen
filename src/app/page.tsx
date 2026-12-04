@@ -391,16 +391,18 @@ export default function Home() {
                 <div className="lp-phone lp-story-phone">
                   <div className="lp-story-screens">
                     {stories.map((story, index) => (
-                      <Image
-                        key={story.id}
-                        className="lp-story-screen"
-                        src={story.image}
-                        alt={story.alt}
-                        sizes="(min-width: 900px) 300px, 40vw"
-                        placeholder="blur"
-                        quality={80}
-                        data-index={index}
-                      />
+                      // Explicit order: Safari can otherwise paint a scaled screen above the one sliding over it.
+                      <div key={story.id} className="lp-story-screen" style={{ zIndex: index + 1 }}>
+                        <Image
+                          src={story.image}
+                          alt={story.alt}
+                          sizes="(min-width: 720px) 300px, 40vw"
+                          placeholder="blur"
+                          quality={80}
+                        />
+                        {/* Darkens the screen as the next one covers it; opacity would let older screens show through. */}
+                        <span className="lp-story-shade" />
+                      </div>
                     ))}
                   </div>
                 </div>
