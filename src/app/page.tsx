@@ -3,6 +3,8 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./landing.css";
+import { ThemeScript } from "@/components/theme-script";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 import icon from "./_shots/icon.png";
 import workout from "./_shots/workout.jpg";
@@ -223,6 +225,7 @@ const faqs: { q: string; a: ReactNode }[] = [
 export default function Home() {
   return (
     <div className="lp">
+      <ThemeScript />
       <a className="lp-skip" href="#main">
         Skip to content
       </a>
@@ -541,11 +544,14 @@ export default function Home() {
               <a href="mailto:support@siwen.app">support@siwen.app</a>
             </p>
           </div>
-          <nav aria-label="Legal" className="lp-footer-nav">
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/support">Support</Link>
-          </nav>
+          <div className="lp-footer-side">
+            <nav aria-label="Legal" className="lp-footer-nav">
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+              <Link href="/support">Support</Link>
+            </nav>
+            <ThemeSwitch />
+          </div>
         </div>
         <p className="lp-legal">
           Siwen is not a medical device. Apple, the Apple logo, iPhone and Apple Watch are trademarks of Apple Inc.,

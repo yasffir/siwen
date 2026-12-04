@@ -45,8 +45,9 @@
   overflow-x: clip;
 }
 
+/* Dark: the reader's system setting, unless they picked Light or Dark in the footer (data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
-  .lp {
+  :root:not([data-theme="light"]) .lp {
     --page: #000000;
     --card: #1c1c1e;
     --card-2: #2c2c2e;
@@ -67,17 +68,45 @@
     --glow-strength: 0.72;
   }
 }
+:root[data-theme="dark"] .lp {
+  --page: #000000;
+  --card: #1c1c1e;
+  --card-2: #2c2c2e;
+  --ink: #ffffff;
+  --muted: #a1a1a8;
+  --line: rgba(84, 84, 88, 0.55);
+  --header: rgba(0, 0, 0, 0.72);
+  --sleep: #9e8cf7;
+
+  --habit-ink: #ff5c22;
+  --strength-ink: #ffb700;
+  --cardio-ink: #8add4a;
+  --green-ink: #5ca86e;
+  --fast-ink: #f0665f;
+  --sleep-ink: #9e8cf7;
+  --blue-ink: #5f90f4;
+
+  --glow-strength: 0.72;
+}
 
 /* The page behind the landing page (overscroll, the strip under the footer) takes the page colour too. */
 html:has(.lp) {
   background: #f2f2f7;
+  color-scheme: light dark;
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
 }
 @media (prefers-color-scheme: dark) {
-  html:has(.lp) {
+  html:not([data-theme="light"]):has(.lp) {
     background: #000;
   }
+}
+html[data-theme="light"]:has(.lp) {
+  color-scheme: light;
+}
+html[data-theme="dark"]:has(.lp) {
+  background: #000;
+  color-scheme: dark;
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.lp) {
@@ -760,9 +789,77 @@ html:has(.lp) {
   font-size: 18px;
   color: var(--ink);
 }
+.lp-footer-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .lp-footer-side {
+    align-items: flex-end;
+  }
+}
 .lp-footer-nav {
   display: flex;
   gap: 24px;
+}
+
+/* Appearance switch: System / Light / Dark, drawn as a segmented control. */
+.lp-theme {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.lp-theme-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lp-theme-options {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+.lp-theme-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.lp-theme-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lp-theme-option:hover {
+  color: var(--ink);
+}
+.lp-theme-option:has(input:checked) {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.lp-theme-option:has(input:focus-visible) {
+  outline: 3px solid var(--blue-ink);
+  outline-offset: 2px;
 }
 .lp-footer a {
   color: var(--ink);
